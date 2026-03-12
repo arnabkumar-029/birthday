@@ -1,0 +1,24 @@
+{
+  "name": "birthday-gift-animation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arnabkumar-029/birthday-gift.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/arnabkumar-029/birthday-gift/issues"
+  },
+  "homepage": "https://github.com/arnabkumar-029/birthday-gift#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.99.1"
+  }
+}
