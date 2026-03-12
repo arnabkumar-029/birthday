@@ -16,15 +16,22 @@
 
 <button onclick="createWish()">Create Birthday Link</button>
 
-<!-- Supabase library -->
+
+<!-- 1️⃣ SUPABASE LIBRARY -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
 
+<!-- 2️⃣ SUPABASE CONNECTION -->
 <script>
 
 const supabaseUrl = "https://bettmtafninspyycavpy.supabase.co";
 const supabaseKey = "sb_publishable_J5RGwW66Ot1TxLLmU1Gryg_2u5AFzcj";
 
-const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+const client = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+</script>
+
+<!-- 3️⃣ CREATE LINK FUNCTION -->
+<script>
 
 async function createWish(){
 
@@ -33,33 +40,32 @@ try{
 const name = document.getElementById("name").value;
 const message = document.getElementById("message").value;
 
-const fileInput = document.getElementById("photos");
+const file = document.getElementById("photos").files[0];
 
-if(fileInput.files.length === 0){
+if(!file){
 alert("Please upload a photo");
 return;
 }
 
-const file = fileInput.files[0];
-const fileName = Date.now() + "_" + file.name;
+const fileName = Date.now() + "-" + file.name;
 
-const { error: uploadError } = await supabase.storage
+const { error: uploadError } = await client.storage
 .from("birthday-media")
 .upload(fileName, file);
 
 if(uploadError){
-console.error(uploadError);
-alert("Upload failed");
+alert("Upload failed: " + uploadError.message);
+console.log(uploadError);
 return;
 }
 
-const { data } = supabase.storage
+const { data: publicData } = client.storage
 .from("birthday-media")
 .getPublicUrl(fileName);
 
-const photoUrl = data.publicUrl;
+const photoUrl = publicData.publicUrl;
 
-const { data: row, error } = await supabase
+const { data: row, error } = await client
 .from("birthday_wishes")
 .insert([
 {
@@ -72,22 +78,17 @@ photos: [photoUrl]
 .single();
 
 if(error){
-console.error(error);
-alert("Database error");
+alert("Database error: " + error.message);
+console.log(error);
 return;
 }
 
-const link = window.location.origin + "/birthday-cake.html?id=" + id;
-
-document.getElementById("result").innerHTML =
-`Share this link:<br>
-<input value="${link}" style="width:90%">
-<button onclick="navigator.clipboard.writeText('${link}')">Copy</button>`;
+const link = "birthday-cake.html?id=" + row.id;
 
 alert("Share this link:\n" + link);
 
 }catch(err){
-console.error(err);
+console.log(err);
 alert("Something went wrong");
 }
 
