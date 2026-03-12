@@ -83,7 +83,7 @@ console.log(error);
 return;
 }
 
-const link = "birthday-cake.html?id=" + row.id;
+const link = window.location.origin + "/birthday-cake.html?id=" + row.id;
 
 alert("Share this link:\n" + link);
 
