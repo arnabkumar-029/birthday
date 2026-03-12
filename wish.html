@@ -277,7 +277,40 @@ async function loadMedia(){
 loadMedia();
 
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
 
+<script>
+
+const supabaseUrl = "https://bettmtafninspyycavpy.supabase.co";
+const supabaseKey = "YOUR_PUBLISHABLE_KEY";
+
+const client = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+async function loadWish(){
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+const { data } = await client
+.from("birthday_wishes")
+.select("*")
+.eq("id", id)
+.single();
+
+data.photos.forEach(photo => {
+
+const img = document.createElement("img");
+img.src = photo;
+
+document.getElementById("gallery").appendChild(img);
+
+});
+
+}
+
+loadWish();
+
+</script>
 </body>
 </html>
 </body>

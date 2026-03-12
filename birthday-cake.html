@@ -528,7 +528,10 @@ candle.addEventListener("click", () => {
 
   // ➜ go to wish page AFTER music stops
   setTimeout(() => {
-    window.location.href = "wish.html";
+    const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+window.location.href = "wish.html?id=" + id;
   }, 900);
 });
 </script>
@@ -566,6 +569,43 @@ const { data } = await supabase
 .single();
 
 document.querySelector(".name").innerText = "Dear " + data.name;
+
+}
+
+loadBirthday();
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<script>
+
+const supabaseUrl = "https://bettmtafninspyycavpy.supabase.co";
+const supabaseKey = "YOUR_PUBLISHABLE_KEY";
+
+const client = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+async function loadBirthday(){
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+if(!id){
+console.log("No ID in URL");
+return;
+}
+
+const { data, error } = await client
+.from("birthday_wishes")
+.select("*")
+.eq("id", id)
+.single();
+
+if(error){
+console.error(error);
+return;
+}
+
+document.querySelector(".name").innerText = data.name;
 
 }
 
