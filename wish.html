@@ -144,7 +144,7 @@
   <div class="popup">
     <h1>Dear Nandu 💖</h1>
     <p id="wishText"></p>
-
+      <div id="gallery"></div>
     <button id="foreverBtn" onclick="goToGallery()">💗 Forever Us 💗</button>
 
   </div>
@@ -237,6 +237,48 @@ function heartBurst(){
     });
   });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
 
+<script>
+
+const supabaseUrl = "https://bettmtafninspyycavpy.supabase.co";
+const supabaseKey = "sb_publishable_J5RGwW66Ot1TxLLmU1Gryg_2u5AFzcj";
+
+const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+async function loadMedia(){
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+
+  const { data } = await supabase
+    .from("birthday_wishes")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if(!data) return;
+
+  data.photos.forEach(photo => {
+
+    const img = document.createElement("img");
+    img.src = photo;
+
+    img.style.width = "120px";
+    img.style.borderRadius = "10px";
+    img.style.margin = "6px";
+
+    document.getElementById("gallery").appendChild(img);
+
+  });
+
+}
+
+loadMedia();
+
+</script>
+
+</body>
+</html>
 </body>
 </html>

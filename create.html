@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Birthday Wish</title>
+</head>
+
+<body>
+
+<h2>Create Birthday Wish</h2>
+
+<input type="text" id="name" placeholder="Name"><br><br>
+
+<textarea id="message" placeholder="Birthday message"></textarea><br><br>
+
+<input type="file" id="photos" multiple><br><br>
+
+<button onclick="createWish()">Create Birthday Link</button>
+
+<!-- Supabase library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<script>
+
+const supabaseUrl = "https://bettmtafninspyycavpy.supabase.co";
+const supabaseKey = "sb_publishable_J5RGwW66Ot1TxLLmU1Gryg_2u5AFzcj";
+
+const client = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+async function createWish(){
+
+const name = document.getElementById("name").value;
+const message = document.getElementById("message").value;
+
+const fileInput = document.getElementById("photos");
+
+if(fileInput.files.length === 0){
+alert("Please upload a photo");
+return;
+}
+
+const file = fileInput.files[0];
+const fileName = Date.now() + "_" + file.name;
+
+await client.storage
+.from("birthday-media")
+.upload(fileName, file);
+
+const { data } = client.storage
+.from("birthday-media")
+.getPublicUrl(fileName);
+
+const photoUrl = data.publicUrl;
+
+const { data: row, error } = await client
+.from("birthday_wishes")
+.insert([
+{
+name: name,
+message: message,
+photos: [photoUrl]
+}
+])
+.select()
+.single();
+
+if(error){
+console.error(error);
+alert("Database error: " + error.message);
+return;
+}
+
+const link = "birthday-cake.html?id=" + row.id;
+
+alert("Share this link:\n" + link);
+}
+</script>
+
+</body>
+</html>
