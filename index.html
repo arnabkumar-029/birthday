@@ -302,7 +302,7 @@
 
   <!-- Original script unchanged -->
   <script>
-    let datetxt = "19 December 2025";
+    let datetxt = "";
     let datatxtletter = "You are a very special girl to me 💖 Today, I wish you endless happiness, good health, and beautiful moments. I truly hope we celebrate many more birthdays like this together, creating memories that last forever. Happy Birthday, my love. 💕";
 let titleLetter = "For You";
     let charArrDate = datetxt.split('');
@@ -457,7 +457,15 @@ if(data){
 document.getElementById("dynamicName").innerText =
 "𓆩♡𓆪 𝒟𝑒𝒶𝓇 " + data.name + " 𓆩♡𓆪";
 
-document.getElementById("birthdayText").innerText = data.birthday;
+datetxt = new Date(data.birthday).toLocaleDateString("en-GB", {
+day: "numeric",
+month: "long",
+year: "numeric"
+});
+
+charArrDate = datetxt.split('');
+currentIndex = 0;
+date__of__birth.textContent = "";
 
 showBirthdayCountdown(data.birthday);
 
