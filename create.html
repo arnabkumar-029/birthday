@@ -88,6 +88,8 @@ text-decoration:none;
 text-decoration:underline;
 }
 
+
+
 </style>
 
 </head>
@@ -204,8 +206,12 @@ origin:{y:0.6}
 
 document.getElementById("result").innerHTML =
 "🎉 Link Created:<br><a href='"+link+"' target='_blank'>"+link+"</a><br><br>" +
-"<button onclick=\"copyLink('"+link+"')\">📋 Copy Link</button>";
 
+"<button onclick=\"copyLink('"+link+"')\">📋 Copy Link</button><br><br>" +
+
+"<a href='https://wa.me/?text=🎂%20Check%20this%20birthday%20surprise!%20"+encodeURIComponent(link)+"' target='_blank'>" +
+"<button style='background:#25D366'>📱 Share on WhatsApp</button>" +
+"</a>";
 
 }catch(err){
 console.log(err);
