@@ -182,8 +182,10 @@
         </div>
 
         <div class="date__of__birth">
-          <span></span>
-        </div>
+  <span id="birthdayText"></span>
+</div>
+
+<h3 id="countdown" style="text-align:center;color:#ff4d6d;"></h3>
 
         <div class="btn">
           <button id="btn__letter">
@@ -440,8 +442,14 @@ const { data } = await client
 .single();
 
 if(data){
+
 document.getElementById("dynamicName").innerText =
 "𓆩♡𓆪 𝒟𝑒𝒶𝓇 " + data.name + " 𓆩♡𓆪";
+
+document.getElementById("birthdayText").innerText = data.birthday;
+
+showBirthdayCountdown(data.birthday);
+
 }
 
 }
@@ -453,6 +461,47 @@ loadName();
 if(!window.location.search){
   window.location.href = "create.html";
 }
+</script>
+<script>
+
+function showBirthdayCountdown(birthday){
+
+function updateCountdown(){
+
+const now = new Date();
+const bday = new Date(birthday);
+
+let nextBirthday = new Date(
+now.getFullYear(),
+bday.getMonth(),
+bday.getDate()
+);
+
+if(now > nextBirthday){
+nextBirthday.setFullYear(now.getFullYear() + 1);
+}
+
+const diff = nextBirthday - now;
+
+const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+const minutes = Math.floor((diff / (1000 * 60)) % 60);
+const seconds = Math.floor((diff / 1000) % 60);
+
+document.getElementById("countdown").innerHTML =
+"⏳ " + days + " DAYS " +
+hours + " HOURS " +
+minutes + " MINUTES " +
+seconds + " SECONDS LEFT";
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown,1000);
+
+}
+
 </script>
 </body>
 </html>
