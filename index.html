@@ -489,6 +489,14 @@ bday.getMonth(),
 bday.getDate()
 );
 
+// 🎂 IF TODAY IS BIRTHDAY
+if(today.getTime() === nextBirthday.getTime()){
+document.getElementById("countdown").innerHTML =
+"🎉 TODAY IS THE BIRTHDAY! 🎂";
+return;
+}
+
+// if birthday passed this year
 if(today > nextBirthday){
 nextBirthday.setFullYear(today.getFullYear() + 1);
 }
