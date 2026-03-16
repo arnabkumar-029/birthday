@@ -60,7 +60,7 @@ selectedDate.setHours(0,0,0,0);
 const errorBox = document.getElementById("dateError");
 
 if(selectedDate < today){
-errorBox.innerText = "⚠ Please enter an upcoming birthday date.";
+errorBox.innerHTML = "&#9888; Please enter an upcoming birthday date.";
 return;
 }else{
 errorBox.innerText = "";
@@ -122,6 +122,27 @@ alert("Something went wrong");
 }
 
 </script>
+<script>
 
+const birthdayInput = document.getElementById("birthday");
+const errorBox = document.getElementById("dateError");
+
+birthdayInput.addEventListener("change", function(){
+
+const selectedDate = new Date(this.value);
+const today = new Date();
+
+today.setHours(0,0,0,0);
+selectedDate.setHours(0,0,0,0);
+
+if(selectedDate < today){
+errorBox.innerText = "⚠ Please choose an upcoming birthday date.";
+}else{
+errorBox.innerText = "";
+}
+
+});
+
+</script>
 </body>
 </html>
