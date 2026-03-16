@@ -4,7 +4,7 @@
 <title>Create Birthday Wish</title>
 
 <meta charset="UTF-8">
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 
 body{
@@ -88,7 +88,23 @@ text-decoration:none;
 text-decoration:underline;
 }
 
+.whatsapp-btn{
+background:#25D366;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:8px;
+font-size:15px;
+cursor:pointer;
+display:inline-flex;
+align-items:center;
+gap:8px;
+margin-top:8px;
+}
 
+.whatsapp-btn:hover{
+background:#1ebe5d;
+}
 
 </style>
 
@@ -210,7 +226,7 @@ document.getElementById("result").innerHTML =
 "<button onclick=\"copyLink('"+link+"')\">📋 Copy Link</button><br><br>" +
 
 "<a href='https://wa.me/?text=🎂%20Check%20this%20birthday%20surprise!%20"+encodeURIComponent(link)+"' target='_blank'>" +
-"<button style='background:#25D366'>📱 Share on WhatsApp</button>" +
+"<button class='whatsapp-btn'><i class='fa-brands fa-whatsapp'></i> Share on WhatsApp</button>" +
 "</a>";
 
 }catch(err){
