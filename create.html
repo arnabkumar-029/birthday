@@ -41,7 +41,17 @@ try{
 
 const name = document.getElementById("name").value;
 const birthday = document.getElementById("birthday").value;
+// 🎂 Birthday validation
+const selectedDate = new Date(birthday);
+const today = new Date();
 
+today.setHours(0,0,0,0);
+selectedDate.setHours(0,0,0,0);
+
+if(selectedDate < today){
+alert("Please enter an upcoming birthday date (next year).");
+return;
+}
 const file = document.getElementById("photos").files[0];
 
 if(!file){
