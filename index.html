@@ -488,29 +488,16 @@ function showBirthdayCountdown(birthday){
 function updateCountdown(){
 
 const now = new Date();
-const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const targetDate = new Date(birthday);
 
-const bday = new Date(birthday);
+const diff = targetDate - now;
 
-let nextBirthday = new Date(
-today.getFullYear(),
-bday.getMonth(),
-bday.getDate()
-);
-
-// 🎂 IF TODAY IS BIRTHDAY
-if(today.getTime() === nextBirthday.getTime()){
+// 🎉 If date reached
+if(diff <= 0){
 document.getElementById("countdown").innerHTML =
 "🎉 TODAY IS THE BIRTHDAY! 🎂";
 return;
 }
-
-// if birthday passed this year
-if(today > nextBirthday){
-nextBirthday.setFullYear(today.getFullYear() + 1);
-}
-
-const diff = nextBirthday - now;
 
 const days = Math.floor(diff / (1000*60*60*24));
 const hours = Math.floor((diff/(1000*60*60))%24);
