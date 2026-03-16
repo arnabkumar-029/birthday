@@ -200,7 +200,7 @@
           </div>
           <div class="name">
             <i class="fa-solid fa-heart"></i>
-            <span>𓆩♡𓆪 𝒟𝑒𝒶𝓇 𝒩𝒶𝓃𝒹𝓊 𓆩♡𓆪</span>
+            <span id="dynamicName">𓆩♡𓆪 𝒟𝑒𝒶𝓇 𝒩𝒶𝓃𝒹𝓊 𓆩♡𓆪</span>
             <i class="fa-solid fa-heart"></i>
           </div>
           <div class="balloon_one">
@@ -440,18 +440,14 @@ const { data } = await client
 .single();
 
 if(data){
-document.querySelector(".name span").innerText = data.name;
+document.getElementById("dynamicName").innerText =
+"𓆩♡𓆪 𝒟𝑒𝒶𝓇 " + data.name + " 𓆩♡𓆪";
 }
 
 }
 
 loadName();
 
-</script>
-<script>
-if(!window.location.search){
-  window.location.href = "create.html";
-}
 </script>
 </body>
 </html>
