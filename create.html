@@ -2,29 +2,115 @@
 <html>
 <head>
 <title>Create Birthday Wish</title>
+
+<meta charset="UTF-8">
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#ff4d6d,#ff8fab,#ffc2d1);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+/* main card */
+.container{
+background: rgba(255,255,255,0.15);
+backdrop-filter: blur(10px);
+padding:40px;
+border-radius:20px;
+box-shadow:0 0 25px rgba(0,0,0,0.25);
+text-align:center;
+width:340px;
+color:white;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+/* inputs */
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+outline:none;
+font-size:14px;
+}
+
+/* button */
+button{
+background:#ff0066;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 15px rgba(255,0,100,0.6);
+}
+
+button:hover{
+transform:scale(1.07);
+background:#ff3385;
+}
+
+/* error message */
+#dateError{
+margin-top:8px;
+color:white;
+background:#ff4d6d;
+padding:6px;
+border-radius:6px;
+font-size:14px;
+}
+
+/* link result */
+#result{
+margin-top:20px;
+font-size:14px;
+}
+
+#result a{
+color:white;
+font-weight:bold;
+text-decoration:none;
+}
+
+#result a:hover{
+text-decoration:underline;
+}
+
+</style>
+
 </head>
 
 <body>
 
+<div class="container">
+
 <h2>Create a Beautiful Birthday Wish for Your Loved One 🎂</h2>
 
-<input type="text" id="name" placeholder="Name"><br><br>
+<input type="text" id="name" placeholder="Enter Name">
 
-<input type="date" id="birthday"><br><br>
+<input type="date" id="birthday">
 
-<div id="dateError" style="
-color:white;
-background:#ff4d6d;
-padding:8px;
-border-radius:6px;
-display:inline-block;
-"></div>
+<div id="dateError"></div>
 
-<input type="file" id="photos" multiple><br><br>
+<input type="file" id="photos" multiple>
 
-<button onclick="createWish()">Create Birthday Link</button>
+<button onclick="createWish()">✨ Create Birthday Link</button>
 
-<div id="result" style="margin-top:20px;"></div>
+<div id="result"></div>
+
+</div>
 
 
 <!-- 1️⃣ SUPABASE LIBRARY -->
@@ -50,7 +136,6 @@ try{
 const name = document.getElementById("name").value;
 const birthday = document.getElementById("birthday").value;
 
-// 🎂 Birthday validation
 const selectedDate = new Date(birthday);
 const today = new Date();
 
@@ -112,7 +197,7 @@ return;
 const link = window.location.origin + "/index.html?id=" + row.id;
 
 document.getElementById("result").innerHTML =
-"CREATE LINK:<br><a href='"+link+"' target='_blank'>"+link+"</a>";
+"🎉 Link Created:<br><a href='"+link+"' target='_blank'>"+link+"</a>";
 
 }catch(err){
 console.log(err);
@@ -122,6 +207,7 @@ alert("Something went wrong");
 }
 
 </script>
+
 <script>
 
 const birthdayInput = document.getElementById("birthday");
@@ -136,7 +222,7 @@ today.setHours(0,0,0,0);
 selectedDate.setHours(0,0,0,0);
 
 if(selectedDate < today){
-errorBox.innerText = "⚠ Please choose an upcoming birthday date.";
+errorBox.innerHTML = "&#9888; Please choose an upcoming birthday date.";
 }else{
 errorBox.innerText = "";
 }
@@ -144,5 +230,6 @@ errorBox.innerText = "";
 });
 
 </script>
+
 </body>
 </html>
