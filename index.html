@@ -407,23 +407,23 @@ let titleLetter = "For You";
 
 const gate = document.getElementById("soundGate");
 const indexMusic = document.getElementById("indexMusic");
-const countdown = document.getElementById("countdown");
+const countdownBox = document.getElementById("countdownBox");
 
 gate.addEventListener("click", () => {
 
-  // 🔓 START ALL ANIMATIONS
+  // unlock animations
   document.body.classList.remove("locked");
 
-  // 🎵 START MUSIC
+  // start music
   indexMusic.volume = 0.4;
   indexMusic.play().catch(()=>{});
 
-  // ❌ HIDE COUNTDOWN
-  if(countdown){
-    countdown.style.display = "none";
+  // hide countdown popup
+  if(countdownBox){
+    countdownBox.style.display = "none";
   }
 
-  // ❌ HIDE OVERLAY
+  // hide start overlay
   gate.style.display = "none";
 
 });
