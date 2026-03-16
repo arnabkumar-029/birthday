@@ -1210,3 +1210,24 @@ body.locked * {
   50%{transform:scale(1.1)}
   100%{transform:scale(1)}
 }
+#countdownBox{
+position:fixed;
+top:90px;
+left:50%;
+transform:translateX(-50%);
+background:#ff4d6d;
+color:white;
+padding:18px 35px;
+border-radius:12px;
+font-size:26px;
+font-weight:bold;
+box-shadow:0 0 20px rgba(255,0,100,0.8);
+z-index:999;
+animation:countPulse 1.5s infinite;
+}
+
+@keyframes countPulse{
+0%{transform:translateX(-50%) scale(1)}
+50%{transform:translateX(-50%) scale(1.08)}
+100%{transform:translateX(-50%) scale(1)}
+}
