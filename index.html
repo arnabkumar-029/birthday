@@ -469,35 +469,36 @@ function showBirthdayCountdown(birthday){
 function updateCountdown(){
 
 const now = new Date();
+const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
 const bday = new Date(birthday);
 
 let nextBirthday = new Date(
-now.getFullYear(),
+today.getFullYear(),
 bday.getMonth(),
 bday.getDate()
 );
 
-if(now > nextBirthday){
-nextBirthday.setFullYear(now.getFullYear() + 1);
+if(today > nextBirthday){
+nextBirthday.setFullYear(today.getFullYear() + 1);
 }
 
 const diff = nextBirthday - now;
 
-const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-const minutes = Math.floor((diff / (1000 * 60)) % 60);
-const seconds = Math.floor((diff / 1000) % 60);
+const days = Math.floor(diff / (1000*60*60*24));
+const hours = Math.floor((diff/(1000*60*60))%24);
+const minutes = Math.floor((diff/(1000*60))%60);
+const seconds = Math.floor((diff/1000)%60);
 
 document.getElementById("countdown").innerHTML =
 "⏳ " + days + " DAYS " +
 hours + " HOURS " +
 minutes + " MINUTES " +
-seconds + " SECONDS LEFT";
+seconds + " SECONDS";
 
 }
 
 updateCountdown();
-
 setInterval(updateCountdown,1000);
 
 }
