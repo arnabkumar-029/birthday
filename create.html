@@ -114,6 +114,7 @@ text-decoration:underline;
 
 
 <!-- 1️⃣ SUPABASE LIBRARY -->
+ <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
 
 <!-- 2️⃣ SUPABASE CONNECTION -->
@@ -195,9 +196,16 @@ return;
 }
 
 const link = window.location.origin + "/index.html?id=" + row.id;
+confetti({
+particleCount:150,
+spread:90,
+origin:{y:0.6}
+});
 
 document.getElementById("result").innerHTML =
-"🎉 Link Created:<br><a href='"+link+"' target='_blank'>"+link+"</a>";
+"🎉 Link Created:<br><a href='"+link+"' target='_blank'>"+link+"</a><br><br>" +
+"<button onclick=\"copyLink('"+link+"')\">📋 Copy Link</button>";
+
 
 }catch(err){
 console.log(err);
@@ -230,6 +238,17 @@ errorBox.innerText = "";
 });
 
 </script>
+<script>
 
+function copyLink(link){
+
+navigator.clipboard.writeText(link);
+
+document.getElementById("result").innerHTML +=
+"<br>✅ Link copied to clipboard!";
+
+}
+
+</script>
 </body>
 </html>
