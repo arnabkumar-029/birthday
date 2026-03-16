@@ -10,11 +10,13 @@
 
 <input type="text" id="name" placeholder="Name"><br><br>
 
-<textarea id="message" placeholder="Birthday message"></textarea><br><br>
+<input type="date" id="birthday"><br><br>
 
 <input type="file" id="photos" multiple><br><br>
 
 <button onclick="createWish()">Create Birthday Link</button>
+
+<div id="result" style="margin-top:20px;"></div>
 
 
 <!-- 1️⃣ SUPABASE LIBRARY -->
@@ -38,7 +40,7 @@ async function createWish(){
 try{
 
 const name = document.getElementById("name").value;
-const message = document.getElementById("message").value;
+const birthday = document.getElementById("birthday").value;
 
 const file = document.getElementById("photos").files[0];
 
@@ -70,7 +72,7 @@ const { data: row, error } = await client
 .insert([
 {
 name: name,
-message: message,
+birthday: birthday,
 photos: [photoUrl]
 }
 ])
@@ -85,7 +87,8 @@ return;
 
 const link = window.location.origin + "/index.html?id=" + row.id;
 
-alert("Share this link:\n" + link);
+document.getElementById("result").innerHTML =
+"CREATE LINK:<br><a href='"+link+"' target='_blank'>"+link+"</a>";
 
 }catch(err){
 console.log(err);
