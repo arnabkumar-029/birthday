@@ -403,20 +403,30 @@ let titleLetter = "For You";
   <source src="index-music.mp3" type="audio/mpeg">
 </audio>
 <script>
-  const gate = document.getElementById("soundGate");
-  const indexMusic = document.getElementById("indexMusic");
 
-  gate.addEventListener("click", () => {
-    // 🔓 START ALL ANIMATIONS
-    document.body.classList.remove("locked");
+const gate = document.getElementById("soundGate");
+const indexMusic = document.getElementById("indexMusic");
+const countdown = document.getElementById("countdown");
 
-    // 🎵 START MUSIC
-    indexMusic.volume = 0.4;
-    indexMusic.play().catch(()=>{});
+gate.addEventListener("click", () => {
 
-    // ❌ HIDE OVERLAY
-    gate.style.display = "none";
-  });
+  // 🔓 START ALL ANIMATIONS
+  document.body.classList.remove("locked");
+
+  // 🎵 START MUSIC
+  indexMusic.volume = 0.4;
+  indexMusic.play().catch(()=>{});
+
+  // ❌ HIDE COUNTDOWN
+  if(countdown){
+    countdown.style.display = "none";
+  }
+
+  // ❌ HIDE OVERLAY
+  gate.style.display = "none";
+
+});
+
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
